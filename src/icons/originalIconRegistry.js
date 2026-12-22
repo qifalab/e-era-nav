@@ -139,6 +139,16 @@ export const ICON_DEFINITIONS = {
       element('rect', { x: 3, y: 14, width: 7, height: 7, rx: 1 }),
     ],
   },
+  'rank-trophy': {
+    label: '奖杯',
+    elements: [
+      element('path', { d: 'M8 21h8' }),
+      element('path', { d: 'M12 17v4' }),
+      element('path', { d: 'M7 4h10v6a5 5 0 0 1-10 0V4z' }),
+      element('path', { d: 'M7 6H4a2 2 0 0 0-2 2 4 4 0 0 0 4 4h1' }),
+      element('path', { d: 'M17 6h3a2 2 0 0 1 2 2 4 4 0 0 1-4 4h-1' }),
+    ],
+  },
 }
 
 // ICON_DEFINITIONS 顶层不再整体冻结，以便副导航继续追加本地矢量。
@@ -151,7 +161,7 @@ Object.values(ICON_DEFINITIONS).forEach((definition) => {
   Object.freeze(definition.elements)
   Object.freeze(definition)
 })
-// 注意：保留「17 种原图标」这一事实描述，但顶层不再冻结以便扩展注册（成员项目已追加 book、portal）。
+// 注意：保留「17 种原图标」这一事实描述，但顶层不再冻结以便扩展注册（成员项目已追加 book、portal，通行证生态已追加 rank-trophy）。
 
 export const ALL_ICON_DEFINITIONS = Object.freeze({
   ...ICON_DEFINITIONS,
@@ -170,6 +180,7 @@ export const SERVICE_ICON_REGISTRY = {
   'era-image-host': { originalIcon: 'image', geometry: { source: 'image', color: '#f59e0b' } },
   'era-forum': { originalIcon: 'message', geometry: { source: 'message', color: '#ef4444' } },
   'era-git': { originalIcon: 'git', geometry: { source: 'git', color: '#a855f7' } },
+  'eacm-rank': { originalIcon: 'rank-trophy', geometry: { source: 'rank-trophy', color: '#b23a26' } },
   'acm-team': { originalIcon: 'monitor', geometry: { source: 'monitor', color: '#8b5cf6' } },
   'era-team': { originalIcon: 'users', geometry: { source: 'users', color: '#06b6d4' } },
   'era-developer': { originalIcon: 'globe', geometry: { source: 'globe', color: '#f43f5e' } },

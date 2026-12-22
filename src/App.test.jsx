@@ -40,7 +40,7 @@ describe('E时代社团服务导航', () => {
     })
   })
 
-  it('保留完整 19 个入口和四个服务分类', async () => {
+  it('保留完整 20 个入口和四个服务分类', async () => {
     render(<App />)
 
     expect(await screen.findByTestId('spatial-scene')).toBeInTheDocument()
@@ -48,7 +48,7 @@ describe('E时代社团服务导航', () => {
     expect(screen.getByRole('link', { name: '刷题导航' })).toHaveAttribute('href', '/oj/')
     expect(screen.getByRole('heading', { level: 1, name: '服务导航' })).toBeVisible()
     expect(screen.getByText('社团产品、成员作品与团队入口')).toBeVisible()
-    expect(screen.getAllByTestId('service-card')).toHaveLength(19)
+    expect(screen.getAllByTestId('service-card')).toHaveLength(20)
     expect(screen.getByRole('navigation', { name: '服务分类' })).toHaveTextContent('成员项目')
     expect(screen.getByRole('navigation', { name: '服务分类' })).toHaveTextContent('产品服务')
     expect(screen.getByRole('group', { name: '服务展示方式' })).toBeVisible()
@@ -74,7 +74,7 @@ describe('E时代社团服务导航', () => {
     vi.mocked(detectCapabilities).mockReturnValueOnce({ webgl: false, recommendedMode: '2d' })
     render(<App />)
     expect(screen.queryByTestId('spatial-scene')).not.toBeInTheDocument()
-    expect(screen.getAllByTestId('service-card')).toHaveLength(19)
+    expect(screen.getAllByTestId('service-card')).toHaveLength(20)
     expect(screen.getByText('当前设备无法显示 3D，已为你打开服务列表。')).toBeVisible()
   })
 
@@ -87,8 +87,8 @@ describe('E时代社团服务导航', () => {
       '/brand/e-era-logo-96.png',
     )
     const serviceIcons = [...container.querySelectorAll('[data-original-icon]')]
-    expect(serviceIcons).toHaveLength(19)
-    expect(new Set(serviceIcons.map((element) => element.dataset.originalIcon)).size).toBe(18)
+    expect(serviceIcons).toHaveLength(20)
+    expect(new Set(serviceIcons.map((element) => element.dataset.originalIcon)).size).toBe(19)
     expect(container.querySelector('[src*="we.emoera.com"]')).not.toBeInTheDocument()
   })
 
@@ -147,7 +147,7 @@ describe('E时代社团服务导航', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '切换到2D模式' }))
     expect(screen.getByText('已手动切换为 2D 服务列表。')).toBeInTheDocument()
-    expect(screen.getAllByTestId('service-card')).toHaveLength(19)
+    expect(screen.getAllByTestId('service-card')).toHaveLength(20)
   })
 
   it('WebGL 运行失败时自动降级且功能不丢失', async () => {
@@ -156,7 +156,7 @@ describe('E时代社团服务导航', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '模拟 WebGL 丢失' }))
     expect(screen.getByText('模拟上下文丢失')).toBeInTheDocument()
-    expect(screen.getAllByTestId('service-card')).toHaveLength(19)
+    expect(screen.getAllByTestId('service-card')).toHaveLength(20)
     expect(localStorage.getItem(preferenceKeys.renderMode)).toBeNull()
     firstVisit.unmount()
     render(<App />)
@@ -323,7 +323,7 @@ describe('E时代社团服务导航', () => {
     expect(screen.getAllByTestId('service-card')).toHaveLength(6)
     window.history.replaceState({}, '', '/')
     fireEvent.popState(window)
-    expect(screen.getAllByTestId('service-card')).toHaveLength(19)
+    expect(screen.getAllByTestId('service-card')).toHaveLength(20)
     expect(screen.queryByText('已手动切换为 2D 服务列表。')).not.toBeInTheDocument()
     expect(document.title).toBe('服务导航 · E时代导航')
   })

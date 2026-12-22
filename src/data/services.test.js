@@ -13,6 +13,7 @@ const expectedUrls = {
   'era-image-host': 'https://image.emoera.cn/',
   'era-forum': 'https://ideawit.com/',
   'era-git': 'https://git.emoera.com/explore/repos',
+  'eacm-rank': 'https://rank.eacm.cn/u',
   'acm-team': 'https://acm.emoera.com/',
   'era-team': 'https://we.emoera.com/',
   'era-developer': 'https://developer.emoera.com/',
@@ -24,16 +25,16 @@ const expectedUrls = {
 }
 
 describe('service catalog', () => {
-  it('preserves all 19 services in four regions', () => {
+  it('preserves all 20 services in four regions', () => {
     expect(categories).toHaveLength(4)
-    expect(services).toHaveLength(19)
+    expect(services).toHaveLength(20)
     expect(
       categories.map((category) => services.filter((service) => service.category === category.slug).length),
-    ).toEqual([2, 6, 5, 6])
+    ).toEqual([2, 6, 6, 6])
   })
 
   it('uses unique stable slugs and HTTPS destinations', () => {
-    expect(new Set(services.map((service) => service.slug)).size).toBe(19)
+    expect(new Set(services.map((service) => service.slug)).size).toBe(20)
     services.forEach((service) => {
       expect(service.url).toMatch(/^https:\/\//)
       expect(service.name).toBeTruthy()

@@ -89,6 +89,14 @@
         1.445
       ]
     },
+    "eacm-rank": {
+      "triangles": 648,
+      "dimensions": [
+        0.92,
+        0.54,
+        1.11
+      ]
+    },
     "acm-team": {
       "triangles": 1508,
       "dimensions": [

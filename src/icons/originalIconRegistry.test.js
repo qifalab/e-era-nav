@@ -20,6 +20,7 @@ const expectedMapping = {
   'era-image-host': 'image',
   'era-forum': 'message',
   'era-git': 'git',
+  'eacm-rank': 'rank-trophy',
   'acm-team': 'monitor',
   'era-team': 'users',
   'era-developer': 'globe',
@@ -31,9 +32,9 @@ const expectedMapping = {
 }
 
 describe('original icon registry', () => {
-  it('audits all 19 service-to-icon assignments exactly', () => {
+  it('audits all 20 service-to-icon assignments exactly', () => {
     expect(SERVICE_ICON_MAP).toEqual(expectedMapping)
-    expect(Object.keys(SERVICE_ICON_MAP)).toHaveLength(19)
+    expect(Object.keys(SERVICE_ICON_MAP)).toHaveLength(20)
     services.forEach((service) => {
       expect(service.icon).toBe(SERVICE_ICON_MAP[service.slug])
       expect(ICON_DEFINITIONS[service.icon]).toBeDefined()

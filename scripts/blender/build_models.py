@@ -1,4 +1,4 @@
-"""Build the 19 original navigation sculptures with Blender 5.2+.
+"""Build the 20 original navigation sculptures with Blender 5.2+.
 Run: blender --background --python scripts/blender/build_models.py -- /absolute/repo
 No downloaded assets, textures, or third-party model dependencies.
 """
@@ -336,7 +336,16 @@ def eacm():
     cylinder('Crest keyhole',(0,-.125,.655),.052,.025,'navy',True)
     box('Crest stem',(0,-.127,.585),(.055,.025,.10),'navy',.014)
 
-for slug,fn in [('era-passport',passport),('era-ide',ide),('era-cloud',cloud),('era-trust',trust),('era-lottery',lottery),('era-id',identity),('era-clipboard',clipboard),('era-registration',registration),('era-image-host',image_host),('era-forum',forum),('era-git',git),('acm-team',acm),('era-team',team),('era-developer',developer),('miaoji-lab',bulb),('era-oj',oj),('qifa-lab',flask),('duya-note',note),('eacm',eacm)]:build(slug,fn)
+
+def rank():
+    # A compact two-step victory podium crowned by a porcelain trophy cup.
+    box('Second place step',(-.28,0,-.27),(.36,.48,.36),'sky',.055)
+    box('Champion step',(.18,0,-.16),(.56,.54,.58),'ivory',.06)
+    polygon('Champion cup',[(-.04,.66),(.40,.66),(.33,.42),(.18,.32),(.03,.42)],.26,'coral',y=0,bevel=.032)
+    tube('Trophy stem',[(.18,0,.34),(.18,0,.13)],.055,'coral')
+
+
+for slug,fn in [('era-passport',passport),('era-ide',ide),('era-cloud',cloud),('era-trust',trust),('era-lottery',lottery),('era-id',identity),('era-clipboard',clipboard),('era-registration',registration),('era-image-host',image_host),('era-forum',forum),('era-git',git),('eacm-rank',rank),('acm-team',acm),('era-team',team),('era-developer',developer),('miaoji-lab',bulb),('era-oj',oj),('qifa-lab',flask),('duya-note',note),('eacm',eacm)]:build(slug,fn)
 
 bpy.ops.object.select_all(action='DESELECT')
 for o in models.values():o.select_set(True)

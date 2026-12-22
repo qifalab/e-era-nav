@@ -160,6 +160,17 @@ export const services = [
     position: [6.864, 0.75, 4.992],
   },
   {
+    slug: 'eacm-rank',
+    category: 'ecosystem',
+    name: 'E-algo Rank',
+    description: '汇总多平台算法竞赛成绩与赛程，呈现高校算法竞赛积分排名',
+    url: 'https://rank.eacm.cn/u',
+    icon: 'rank-trophy',
+    tags: ['算法竞赛', '积分排名', '赛程'],
+    badge: 'passport',
+    position: [6.864, 0.75, 6.864],
+  },
+  {
     slug: 'acm-team',
     category: 'team',
     name: 'ACM算法团队',
