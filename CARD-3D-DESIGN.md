@@ -1,16 +1,18 @@
 # Blender 服务模型
 
-20 个服务分别拥有独立建模的实体雕塑。2D 列表、搜索及详情的小图标继续使用原有 SVG；三维视图加载 Blender 导出的 GLB。
+21 个服务分别拥有独立建模的实体雕塑。2D 列表、搜索及详情的小图标继续使用原有 SVG；三维视图加载 Blender 导出的 GLB。
 
 ## 资产与维护
 
-- `design/blender/navigation-sculptures.blend`：可编辑的 Blender 源文件，包含全部模型、陈列台、灯光及总览相机。
-- `scripts/blender/build_models.py`：完整建模和导出脚本，所有几何均为原创程序建模，无外部素材或纹理依赖。
+- `design/blender/navigation-sculptures.blend`：可编辑的 Blender 源文件，包含原有 20 个模型、陈列台、灯光及总览相机。
+- `scripts/blender/build_models.py`：原有 20 个模型的建模和导出脚本，所有几何均为原创程序建模，无外部素材或纹理依赖。
 - `design/blender/navigation-sculptures.raw.glb`：Blender 原始导出，保留作几何校验。
 - `src/assets/navigation-sculptures.glb`：网页使用的 Meshopt 压缩模型，由 Vite 输出带内容哈希的文件名。节点名与服务 slug 一一对应。
 - `design/blender/navigation-sculptures.json`：Blender 版本、各模型尺寸和三角面统计。
 
-在仓库根目录运行（Blender 5.2+）：
+数学工作台单独使用 `src/assets/math-workbench.glb`。只改这一项时运行 `blender --factory-startup -b --python-exit-code 1 -P scripts/blender/build_math_workbench.py`，无需重建原有模型包。
+
+重新生成原有 20 个模型时，在仓库根目录运行以下命令（Blender 5.2+）。
 
 ```sh
 mkdir -p artifacts
@@ -30,11 +32,11 @@ npm run models:optimize
 
 ## 网页渲染
 
-`BlenderServiceModel` 加载同一份 GLB，克隆节点变换并共享几何与材质。颜色储存在顶点属性中，只使用陶瓷和金属两类材质，限制绘制开销。整套模型低于 5 万三角面、36 个材质 primitive、700 KiB 压缩传输预算（当前 49,912 三角面、36 个 primitive、约 650 KiB，比原始导出减少约 76%）。
+`BlenderServiceModel` 复用原有模型包，数学工作台的 Σ 模型仅随 3D 模块内联加载。原有 20 个模型占 49,912 个三角面、36 个图元，独立模型增加 56 个三角面、1 个图元。两个 GLB 合计 669,816 字节，低于 700 KiB 的资产预算。
 
 正交相机保持前后模型大小一致；总览、分类、单个服务分别按显示区域缩放。桌面留出标题及底部分类栏空间。选中服务仅显示对应模型，详情面板移至左侧。移动端沿用设备能力判断和 2D 默认模式。
 
-GLB 的异步加载在 Canvas 内部 Suspense 中处理，避免模型加载导致整个 Canvas 重建。背景独立于 Suspense；模型未就绪时隐藏画布并显示与主题一致的占位和列表切换按钮。超过 20 秒、下载失败和 WebGL 上下文丢失均回退到完整的 20 个服务入口。仅在 3D 模式预加载模型，避免等待场景代码下载后才请求资产。光照与反射环境均在本地生成，不请求外部 HDRI。
+GLB 的异步加载在 Canvas 内部 Suspense 中处理，避免模型加载导致整个 Canvas 重建。背景独立于 Suspense；模型未就绪时隐藏画布并显示与主题一致的占位和列表切换按钮。超过 20 秒、下载失败和 WebGL 上下文丢失均回退到全部已启用的服务入口。仅在 3D 模式预加载模型，避免等待场景代码下载后才请求资产。光照与反射环境均在本地生成，不请求外部 HDRI。
 
 ## 验证
 

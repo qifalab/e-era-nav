@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { categories, services } from './services'
+import { mathWorkbenchEnabled } from './mathWorkbench'
+import { categories, services, serviceBySlug } from './services'
 
 const expectedUrls = {
   'era-passport': 'https://account.emoera.com/',
@@ -22,25 +23,30 @@ const expectedUrls = {
   'qifa-lab': 'https://www.qifalab.cn/qifalab-v1/',
   'duya-note': 'https://www.duya.website/',
   eacm: 'https://eacm.cn/',
+  ...(mathWorkbenchEnabled ? { 'math-workbench': 'https://2141724411.github.io/math-workbench/' } : {}),
 }
 
 describe('service catalog', () => {
-  it('preserves all 20 services in four regions', () => {
+  it('preserves the active services in four regions', () => {
     expect(categories).toHaveLength(4)
-    expect(services).toHaveLength(20)
+    expect(services).toHaveLength(mathWorkbenchEnabled ? 21 : 20)
     expect(
       categories.map((category) => services.filter((service) => service.category === category.slug).length),
-    ).toEqual([2, 6, 6, 6])
+    ).toEqual([mathWorkbenchEnabled ? 3 : 2, 6, 6, 6])
   })
 
   it('uses unique stable slugs and HTTPS destinations', () => {
-    expect(new Set(services.map((service) => service.slug)).size).toBe(20)
+    expect(new Set(services.map((service) => service.slug)).size).toBe(services.length)
     services.forEach((service) => {
       expect(service.url).toMatch(/^https:\/\//)
       expect(service.name).toBeTruthy()
       expect(service.description).toBeTruthy()
       expect(service.position).toHaveLength(3)
     })
+  })
+
+  it('only resolves the optional member project when listed', () => {
+    expect(Boolean(serviceBySlug['math-workbench'])).toBe(mathWorkbenchEnabled)
   })
 
   it('retains the current production destinations', () => {

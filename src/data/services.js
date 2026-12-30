@@ -1,3 +1,5 @@
+import { mathWorkbench, mathWorkbenchEnabled } from './mathWorkbench.js'
+
 export const categories = [
   {
     slug: 'members',
@@ -250,6 +252,7 @@ export const services = [
     tags: ['统一认证', '项目门户'],
     position: [-3.12, 0.75, -4.992],
   },
+  ...(mathWorkbenchEnabled ? [mathWorkbench] : []),
 ]
 
 export const badgeLabels = {

@@ -2,12 +2,16 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Box3 } from 'three'
 import { GLTFLoader, MeshoptDecoder } from 'three-stdlib'
+import { mathWorkbenchEnabled } from '../data/mathWorkbench'
 import { services } from '../data/services'
 
 const bytes = readFileSync('src/assets/navigation-sculptures.glb')
 const modelFile = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder()).parseAsync(
   new Uint8Array(bytes).buffer, '',
 )
+
+const memberBytes = readFileSync('src/assets/math-workbench.glb')
+const member = await new GLTFLoader().parseAsync(new Uint8Array(memberBytes).buffer, '')
 
 describe('Blender production asset', () => {
   it('keeps the original Blender model dimensions after compression', async () => {
@@ -23,8 +27,8 @@ describe('Blender production asset', () => {
     }
   })
 
-  it('contains a distinct, volumetric model for all 20 service slugs', () => {
-    const roots = modelFile.scene.children
+  it('contains a distinct, volumetric model for all active service slugs', () => {
+    const roots = [...modelFile.scene.children, ...(mathWorkbenchEnabled ? member.scene.children : [])]
     expect(roots.map((node) => node.name).sort()).toEqual(services.map((service) => service.slug).sort())
     for (const root of roots) {
       const box = new Box3().setFromObject(root)
@@ -44,13 +48,16 @@ describe('Blender production asset', () => {
   it('stays within the transfer, triangle and material budgets', () => {
     let triangles = 0
     let primitives = 0
-    modelFile.scene.traverse((node) => {
+    const count = (node) => {
       if (!node.isMesh) return
       primitives += 1
       triangles += node.geometry.index.count / 3
-    })
-    expect(bytes.length).toBeLessThan(700 * 1024)
-    expect(triangles).toBeLessThan(50000)
+    }
+    modelFile.scene.traverse(count)
     expect(primitives).toBeLessThanOrEqual(36)
+    member.scene.traverse(count)
+    expect(bytes.length + memberBytes.length).toBeLessThan(700 * 1024)
+    expect(triangles).toBeLessThan(50000)
+    expect(primitives).toBeLessThanOrEqual(37)
   })
 })

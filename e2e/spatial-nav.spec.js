@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { services } from '../src/data/services.js'
 
 async function enableSoftwareWebGLFor3d(
   page,
@@ -65,7 +66,7 @@ async function enableSoftwareWebGLFor3d(
   }, { hardwareConcurrency, deviceMemory })
 }
 
-test('保留 20 个语义入口并通过基础无障碍审计', async ({ page }, testInfo) => {
+test('保留全部语义入口并通过基础无障碍审计', async ({ page }, testInfo) => {
   await page.goto('/')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   const helpButton = page.getByRole('button', { name: '导航操作帮助' })
@@ -76,7 +77,7 @@ test('保留 20 个语义入口并通过基础无障碍审计', async ({ page },
   await helpDialog.getByRole('button', { name: '关闭' }).click()
   await expect(helpDialog).not.toBeVisible()
   await expect(helpButton).toBeFocused()
-  await expect(page.getByTestId('service-card')).toHaveCount(20)
+  await expect(page.getByTestId('service-card')).toHaveCount(services.length)
   await expect(page.getByRole('heading', { name: '选择服务，快速访问' })).toBeVisible()
   await expect(page.locator('.brand strong')).toHaveText('E时代社团服务导航')
   const heroLines = page.locator('#hero-title > span')
@@ -129,7 +130,7 @@ test('保留 20 个语义入口并通过基础无障碍审计', async ({ page },
 
   const jsonLd = await page.locator('script[type="application/ld+json"]').textContent()
   const graph = JSON.parse(jsonLd)['@graph']
-  expect(graph.find((entry) => entry['@type'] === 'ItemList').numberOfItems).toBe(20)
+  expect(graph.find((entry) => entry['@type'] === 'ItemList').numberOfItems).toBe(services.length)
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(1)
@@ -140,7 +141,7 @@ test('保留 20 个语义入口并通过基础无障碍审计', async ({ page },
   }
 })
 
-test('品牌 Logo 本地加载且 20 项使用原版 icon 映射', async ({ page }, testInfo) => {
+test('品牌 Logo 本地加载且全部入口使用原版 icon 映射', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop')
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
@@ -180,14 +181,14 @@ test('品牌 Logo 本地加载且 20 项使用原版 icon 映射', async ({ page
     'flask',
   ]
   const cards = page.getByTestId('service-card')
-  await expect(cards).toHaveCount(20)
+  await expect(cards).toHaveCount(services.length)
   const cardFaces = page.locator('.service-card-face--directory')
   expect(
     await cardFaces.evaluateAll((elements) =>
       elements.map((element) => element.getAttribute('data-original-icon')),
     ),
   ).toEqual(expectedIcons)
-  await expect(page.locator('.service-card-face__icon > svg')).toHaveCount(20)
+  await expect(page.locator('.service-card-face__icon > svg')).toHaveCount(services.length)
   await page.addStyleTag({ content: 'html { filter: grayscale(1); }' })
   await page.screenshot({
     path: 'artifacts/screenshots/desktop-original-icons-grayscale.png',
@@ -208,7 +209,7 @@ test('2D 服务区块单击与 Enter 直接安全导航', async ({ page }, testI
   }
 
   const links = page.locator('#service-directory a[data-direct-service]')
-  await expect(links).toHaveCount(20)
+  await expect(links).toHaveCount(services.length)
   expect(
     await links.evaluateAll((elements) =>
       elements.every(
@@ -255,7 +256,7 @@ test('2D 服务区块单击与 Enter 直接安全导航', async ({ page }, testI
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
-test('输出原版 2D icon、3D 正视与 3D 斜视的 20 项 catalog', {
+test('输出原版 2D icon、3D 正视与 3D 斜视的完整 catalog', {
   tag: '@visual',
 }, async ({ page, browser }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop')
@@ -433,7 +434,7 @@ test('搜索命中真实 3D Mesh 且禁止 icon 贴图与 DOM 替身', async ({ 
     .poll(() =>
       page.evaluate(() => window.__eEraReadGeometryAudit?.().length || 0),
     )
-    .toBe(20)
+    .toBe(services.length)
   const overviewAudit = await page.evaluate(() => window.__eEraReadGeometryAudit())
   expect(
     overviewAudit.every(
@@ -566,15 +567,15 @@ test('WebGL 不可用时自动进入高质量 2D 服务列表', async ({ page },
 
   await expect(page.getByRole('button', { name: '切换到3D模式' })).toBeVisible()
   await expect(page.getByText('已根据设备能力启用轻量 2D 模式。')).toBeVisible()
-  await expect(page.getByTestId('service-card')).toHaveCount(20)
-  await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(20)
+  await expect(page.getByTestId('service-card')).toHaveCount(services.length)
+  await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(services.length)
   await page.screenshot({
     path: `artifacts/screenshots/${testInfo.project.name}-2d-fallback.png`,
     fullPage: true,
   })
 })
 
-test('WebGL 上下文丢失时即时降级且保持 20 个入口', async ({ page }, testInfo) => {
+test('WebGL 上下文丢失时即时降级且保持全部入口', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop')
   await enableSoftwareWebGLFor3d(page)
   await page.goto('/')
@@ -585,8 +586,8 @@ test('WebGL 上下文丢失时即时降级且保持 20 个入口', async ({ page
     element.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))
   })
   await expect(page.getByText('WebGL 上下文丢失，已切换到 2D 服务列表。')).toBeVisible()
-  await expect(page.getByTestId('service-card')).toHaveCount(20)
-  await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(20)
+  await expect(page.getByTestId('service-card')).toHaveCount(services.length)
+  await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(services.length)
 })
 
 test('reduced motion 保持完整导航与静态反馈', async ({ page }, testInfo) => {
@@ -733,7 +734,7 @@ test('生成关键视口视觉截图', { tag: '@visual' }, async ({ page }, test
       .poll(() =>
         page.evaluate(() => window.__eEraReadGeometryAudit?.().length || 0),
       )
-      .toBe(20)
+      .toBe(services.length)
     await page.evaluate(
       () =>
         new Promise((resolve) => {
@@ -785,7 +786,7 @@ test('Blender 模型请求失败时恢复到完整服务目录', async ({ page }
   await page.route('**/assets/navigation-sculptures-*.glb', (route) => route.abort())
   await page.goto('/')
   await expect(page.getByRole('button', { name: '切换到3D模式' })).toBeVisible()
-  await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(20)
+  await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(services.length)
 })
 
 test('宽屏慢网加载时背景完整、标题不重叠且可以先用列表', async ({ page }, testInfo) => {
@@ -809,7 +810,7 @@ test('宽屏慢网加载时背景完整、标题不重叠且可以先用列表',
     const modelArea = await scene.boundingBox()
     expect(modelArea.x).toBeGreaterThanOrEqual(hero.x + hero.width + 24)
     await page.getByRole('button', { name: '先用 2D 服务列表' }).click()
-    await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(20)
+    await expect(page.locator('#service-directory a[data-direct-service]')).toHaveCount(services.length)
   } finally { release() }
 })
 
@@ -823,6 +824,6 @@ test('压缩模型只下载一次并完成场景呈现', async ({ page }, testIn
   await page.goto('/')
   await expect(page.getByTestId('spatial-scene')).toHaveAttribute('data-models-ready', 'true', { timeout: 15000 })
   await expect(page.getByTestId('model-loading')).toHaveCount(0)
-  await expect.poll(() => page.evaluate(() => window.__eEraReadGeometryAudit?.().length || 0)).toBe(20)
+  await expect.poll(() => page.evaluate(() => window.__eEraReadGeometryAudit?.().length || 0)).toBe(services.length)
   expect(requests).toHaveLength(1)
 })

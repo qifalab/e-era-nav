@@ -3,6 +3,8 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 
+import { mathWorkbenchEnabled } from '../data/mathWorkbench'
+import mathUrl from '../assets/math-workbench.glb?url&inline'
 import MODEL_URL from '../assets/navigation-sculptures.glb?url'
 const worldPosition = new THREE.Vector3()
 const pedestalGeometry = new THREE.LatheGeometry(
@@ -18,7 +20,8 @@ export default function BlenderServiceModel({
   serviceSlug, iconId, color, hovered, selected, pressed,
   reducedMotion, quality, theme, ripple = 0,
 }) {
-  const { nodes } = useGLTF(MODEL_URL, false)
+  const url = mathWorkbenchEnabled && serviceSlug === 'math-workbench' ? mathUrl : MODEL_URL
+  const { nodes } = useGLTF(url, false)
   const root = useRef(null)
   const sculpture = useRef(null)
   const rippleRef = useRef(null)

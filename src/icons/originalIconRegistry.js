@@ -149,6 +149,10 @@ export const ICON_DEFINITIONS = {
       element('path', { d: 'M17 6h3a2 2 0 0 1 2 2 4 4 0 0 1-4 4h-1' }),
     ],
   },
+  sigma: {
+    label: '数学求和',
+    elements: [element('path', { d: 'M18 4H6l7 8-7 8h12' })],
+  },
 }
 
 // ICON_DEFINITIONS 顶层不再整体冻结，以便副导航继续追加本地矢量。
@@ -161,7 +165,7 @@ Object.values(ICON_DEFINITIONS).forEach((definition) => {
   Object.freeze(definition.elements)
   Object.freeze(definition)
 })
-// 注意：保留「17 种原图标」这一事实描述，但顶层不再冻结以便扩展注册（成员项目已追加 book、portal，通行证生态已追加 rank-trophy）。
+// 注意：保留「17 种原图标」这一事实描述，但顶层不再冻结以便扩展注册（成员项目已追加 book、portal、sigma，通行证生态已追加 rank-trophy）。
 
 export const ALL_ICON_DEFINITIONS = Object.freeze({
   ...ICON_DEFINITIONS,
@@ -189,6 +193,7 @@ export const SERVICE_ICON_REGISTRY = {
   'qifa-lab': { originalIcon: 'flask', geometry: { source: 'flask', color: '#10b981' } },
   'duya-note': { originalIcon: 'book', geometry: { source: 'book', color: '#6b7280' } },
   eacm: { originalIcon: 'portal', geometry: { source: 'portal', color: '#3d8bff' } },
+  'math-workbench': { originalIcon: 'sigma', geometry: { source: 'sigma', color: '#0288d1' } },
 }
 
 Object.values(SERVICE_ICON_REGISTRY).forEach((config) => {

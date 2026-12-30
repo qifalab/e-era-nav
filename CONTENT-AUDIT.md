@@ -19,7 +19,8 @@
 - 服务：`渡鸦笔记`，地址为 `https://www.duya.website/`
 - 服务：`eacm`，地址为 `https://eacm.cn/`
 - 服务：`E-algo Rank`，地址为 `https://rank.eacm.cn/u`
-- 当前目录共 20 个服务、4 个分类；页面文案、结构化数据与无 JavaScript 备用入口保持一致
+- 服务：`数学工作台`，地址为 `https://2141724411.github.io/math-workbench/`
+- 当前目录共 21 个服务、4 个分类；页面文案、结构化数据与无 JavaScript 备用入口保持一致
 
 ## 基于原版语境的界面说明
 
